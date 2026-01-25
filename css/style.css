@@ -1,0 +1,799 @@
+/* =========================
+   VARIABLES & BASE
+========================= */
+
+:root {
+  --primary: #0a3d62;        /* Couleur principale (titres, accents) */
+  --secondary: #1e90ff;      /* Couleur secondaire (liens, hover) */
+  --accent: #f1c40f;         /* Accent visuel ponctuel */
+  --bg: #f5f7fa;             /* Fond global */
+  --text: #0f2e4e;           /* Couleur du texte */
+  --white: #ffffff;          /* Blanc standard */
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* Ombre douce */
+  --radius: 12px;            /* Rayon standard des cartes */
+}
+
+/* Box-sizing global pour un layout plus prévisible */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Styles globaux du document */
+body {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: linear-gradient(35deg, #eef2f3, #ffffff);
+  color: var(--text);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ========================= =========================
+   PAGE WRAPPER - Conteneur principal centré
+========================= =========================*/
+
+#page-wrapper {
+  max-width: 1800px;
+  margin: 0 auto;
+  background-color: var(--bg);
+  box-shadow: var(--shadow);
+}
+
+/* ========================= =========================
+   HEADER - Logo + titre avec mise en page horizontale
+========================= =========================*/
+
+#header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 25px 40px;
+  background: linear-gradient(5deg, var(--bg), #f3f5f7);
+  color: var(--white);
+}
+
+/* Logo avec ombre et coins arrondis */
+#logo1 img {
+  width: 100px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Titre principal */
+#header h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin: 0;
+  font-family: 'Devonshire', cursive;
+  color: #E35335;
+}
+
+/* =========================================================
+   NAVIGATION PRINCIPALE
+========================================================= */
+
+
+#main-nav {
+  
+  border-bottom: 1px solid #ddd;
+  border-radius: 30px;
+  background: rgba(241, 236, 241, 0.15);
+
+/*  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 30px;
+  background: rgba(176, 95, 185, 0.15);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  backdrop-filter: blur(6px);
+  transition: 
+  background-color 0.3s ease,
+  transform 0.3s ease,
+  box-shadow 0.3s ease;*/
+}
+
+
+/* Liste horizontale centrée */
+#main-nav ul {
+  display: flex;
+  justify-content: left;
+  gap: 40px;
+  list-style: none;
+  margin: 0;
+  padding: 15px 0;
+}
+
+#main-nav a {
+  text-decoration: none;
+  color: var(--primary);
+  font-weight: 600;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+/* Soulignement animé au hover */
+#main-nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--secondary);
+  transition: width 0.3s ease;
+}
+
+#main-nav a:hover {
+  color: var(--secondary);
+}
+
+#main-nav a:hover::after {
+  width: 100%;
+}
+
+/* =========================================================
+   MAIN LAYOUT
+   Grille : contenu principal + aside
+========================================================= */
+
+#content-wrapper {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 30px;
+  padding: 40px;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+#main-content {
+  background-color: var(--white);
+  padding: 35px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Titres avec accent visuel à gauche */
+#main-content h2 {
+  color: var(--primary);
+  margin-top: 30px;
+  margin-bottom: 15px;
+  border-left: 5px solid var(--secondary);
+  padding-left: 15px;
+  
+}
+
+/* Paragraphes justifiés */
+#main-content p {
+  text-align: justify;
+  margin-bottom: 15px;
+}
+
+/* =========================================================
+   IMAGES
+   Icônes technos avec animation légère
+========================================================= */
+
+.imageR {
+  width: 100px;
+  margin: 10px 15px 20px 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.imageR:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: var(--shadow);
+}
+
+/* =========================
+   LISTS
+========================= */
+
+#bul1,
+#bul2 {
+  padding-left: 20px;
+}
+
+#bul2 li,
+#bul1 li {
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+/* =========================
+   AUDIO
+========================= */
+
+audio {
+  width: 100%;
+  margin-top: 10px;
+  border-radius: var(--radius);
+}
+
+/* =========================
+   ASIDE
+========================= */
+
+#side-content {
+  background-color: var(--white);
+  padding: 25px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+#side-content h3 {
+  margin-top: 0;
+  color: var(--primary);
+}
+
+#news {
+  padding-left: 20px;
+}
+
+#news li {
+  margin-bottom: 10px;
+}
+
+#news a {
+  text-decoration: none;
+  color: var(--secondary);
+  transition: color 0.3s ease;
+}
+
+#news a:hover {
+  color: var(--primary);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+#footer {
+  background-color: #1c1c1c;
+  color: #ccc;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9rem;
+}
+
+/* =========================================================
+   RESPONSIVE (TABLET & MOBILE)
+========================================================= */
+
+@media (max-width: 900px) {
+  #content-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  #header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  #main-nav ul {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+/* =========================
+   MEMBERSHIP PAGE
+========================= */
+
+h1 {
+  text-align: center;
+  margin: 40px 0 20px;
+  color: var(--primary);
+  font-size: 2.2rem;
+}
+
+/* =========================
+   FORM GLOBAL
+========================= */
+
+form {
+  max-width: 900px;
+  margin: 0 auto 60px;
+  background-color: var(--white);
+  padding: 40px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* =========================
+   FIELDSETS
+========================= */
+
+fieldset {
+  border: none;
+  margin-bottom: 30px;
+  padding: 30px;
+  border-radius: var(--radius);
+  background-color: #f9fbfd;
+}
+
+legend {
+  padding: 0 10px;
+  font-weight: 300;
+  color: var(--secondary);
+  font-size: 1.2rem;
+}
+
+/* =========================
+   LABELS & INPUTS
+========================= */
+
+label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: var(--text);
+}
+
+input[type="text"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  margin-top: 6px;
+  border-radius: var(--radius);
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.15);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* =========================
+   RADIO & CHECKBOX
+========================= */
+
+input[type="radio"],
+input[type="checkbox"] {
+  margin-right: 8px;
+  accent-color: var(--secondary);
+}
+
+fieldset > div {
+  margin-bottom: 10px;
+}
+
+/* =========================
+   AVAILABILITY SECTION
+========================= */
+
+fieldset h2,
+fieldset h3 {
+  margin-top: 25px;
+  margin-bottom: 10px;
+  color: var(--primary);
+}
+
+/* =========================
+   SUBMIT BUTTON
+========================= */
+
+input[type="submit"] {
+  display: block;
+  margin: 30px auto;
+  padding: 14px 40px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="submit"]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================
+   VIDEO SECTION
+========================= */
+
+section {
+  margin-top: 50px;
+  text-align: center;
+}
+
+section h2 {
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+video {
+  max-width: 100%;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  form {
+    padding: 25px;
+  }
+
+  fieldset {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+}
+
+/* =========================
+   CV – BASE & HEADER
+========================= */
+
+header {
+  background: linear-gradient(135deg, #eef2f3, #eef2f3);
+  padding: 30px 0;
+  overflow: hidden;
+}
+
+.profile_name {
+  padding-left: 40px;
+  color: #111010;
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.profile_name .contact_info {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: #101010;
+  margin-top: 5px;
+}
+
+/* =========================
+   CV NAVIGATION
+========================= */
+
+.topdiv {
+  float: right;
+  padding-right: 40px;
+}
+
+.topmenu {
+  color: #ddd;
+  margin: 10px;
+  padding: 12px 16px;
+  font-size: 1.05rem;
+  text-decoration: none;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+}
+
+.topmenu:hover {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.15);
+  font-weight: bold;
+}
+
+/* =========================
+   SECTIONS GLOBAL
+========================= */
+
+main {
+  padding: 40px 0;
+}
+
+section {
+  margin-bottom: 80px;
+}
+
+h2 {
+  font-size: 2.5rem;
+  text-align: center;
+  color: #7600bc;
+  margin: 40px 0 20px;
+  float: none;
+}
+
+/* =========================
+   ABOUT ME
+========================= */
+
+.container {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 0 60px;
+}
+
+.profile_image {
+  width: 420px;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+#about-me h1 {
+  font-size: 2.8rem;
+  color: #7600bc;
+}
+
+#about-me h1 img {
+  width: 40px;
+  vertical-align: middle;
+}
+
+#about-me p {
+  font-size: 1.15rem;
+  color: #666;
+  margin-top: 15px;
+  line-height: 1.7;
+}
+
+/* =========================
+   SKILLS
+========================= */
+
+.all_skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  padding: 0 40px;
+}
+
+.skill {
+  width: 200px;
+  background-color: #fff;
+  border-radius: 14px;
+  text-align: center;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.skill:hover {
+  transform: translateY(-8px);
+}
+
+.skill img {
+  height: 45px;
+  margin-bottom: 10px;
+}
+
+.skill h2 {
+  font-size: 1.2rem;
+  margin: 10px 0 5px;
+}
+
+.skill p {
+  font-size: 0.95rem;
+  color: gray;
+}
+
+/* =========================
+   PROJECTS
+========================= */
+
+.projects-container {
+  padding: 0 80px;
+}
+
+.projects-container hr {
+  border: none;
+  height: 1px;
+  background-color: #ddd;
+  margin: 40px auto;
+  width: 80%;
+}
+
+.project-card h3 {
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.project-card li {
+  font-size: 1.05rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* =========================
+   RECOMMENDATIONS
+========================= */
+
+.all_recommendations {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  padding: 0 40px;
+}
+
+.recommendation {
+  width: 320px;
+  background-color: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  font-style: italic;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  border-left: 5px solid #7600bc;
+}
+
+/* =========================
+   RECOMMENDATION FORM
+========================= */
+
+#contact fieldset {
+  background-color: #faf7ff;
+  border-radius: 14px;
+  border: none;
+  width: 60%;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.introduction {
+  font-size: 1.6rem;
+  color: #7600bc;
+  text-align: center;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+textarea {
+  min-height: 120px;
+}
+
+button {
+  background-color: #7600bc;
+  color: #fff;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: #4b0082;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    padding: 0 20px;
+  }
+
+  .profile_image {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  #contact fieldset {
+    width: 90%;
+  }
+
+  .topdiv {
+    float: none;
+    text-align: center;
+    margin-top: 20px;
+  }
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+/* Fade-in général */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Appliqué aux sections */
+section,
+#main-content,
+.skill,
+.project-card,
+.recommendation {
+  animation: fadeUp 0.8s ease both;
+}
+
+/* Hover cartes */
+.skill,
+.project-card,
+.recommendation {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill:hover,
+.project-card:hover,
+.recommendation:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================
+   TOP RIGHT MENU (CV)
+========================= */
+
+.topdiv {
+  position: absolute;
+  top: 25px;
+  right: 40px;
+  display: flex;
+  gap: 10px;
+  z-index: 1000;
+}
+
+/* Liens du menu */
+.topmenu {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 30px;
+  background: rgba(176, 95, 185, 0.15);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  backdrop-filter: blur(6px);
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect */
+.topmenu:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* Focus (accessibilité) */
+.topmenu:focus {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .topdiv {
+    position: static;
+    justify-content: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+}
